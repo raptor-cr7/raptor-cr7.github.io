@@ -946,6 +946,8 @@
     if (!s || !chip) return;
     document.getElementById('seasonEmoji').textContent = s.emoji;
     document.getElementById('seasonText').textContent = s.t;
+    var leaves = chip.querySelectorAll('.leaf');
+    for (var j = 0; j < leaves.length && j < s.fx.length; j++) leaves[j].textContent = s.fx[j];
     chip.hidden = false;
     var hero = document.querySelector('.hero');
     if (hero){
