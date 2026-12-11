@@ -46,7 +46,7 @@
   *{box-sizing:border-box}
   html{background:var(--bg);scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--ink);
+    margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.42)),url("https://res.cloudinary.com/s2ta3wwz/image/upload/v1796962329/raptor-background-diagonal.png");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);
     font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;line-height:1.5;
   }
@@ -376,7 +376,7 @@
   @keyframes peWing{0%,68%{transform:rotate(0deg)}78%{transform:rotate(1.7deg)}90%,100%{transform:rotate(0deg)}}
   @media (prefers-reduced-motion: reduce){.perch-eagle .pe-sway,.perch-eagle .pe-head,.perch-eagle .pe-tail,.perch-eagle .pe-wing{animation:none}}
   /* liquid-glass-perf */
-  @media (max-width:820px){:root{--blur:blur(14px) saturate(160%) brightness(1.06)}}
+  @media (max-width:820px){body{background-attachment:scroll}:root{--blur:blur(14px) saturate(160%) brightness(1.06)}}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script>document.documentElement.classList.add('js-anim');</script>
