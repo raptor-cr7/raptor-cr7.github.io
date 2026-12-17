@@ -8,6 +8,10 @@
 <link rel="icon" href="data:," />
 <title>RAPTOR — Official Links</title>
 <link rel="preconnect" href="https://res.cloudinary.com" />
+<link rel="dns-prefetch" href="https://ipwho.is" />
+<link rel="dns-prefetch" href="https://api.open-meteo.com" />
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:821px)" href="https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_1600/v1796962329/raptor-background-diagonal.png" />
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:820px)" href="https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_900/v1796965073/raptor-background-mobile.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -52,7 +56,7 @@
   }
   body::before{
     content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
-    background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url("https://res.cloudinary.com/s2ta3wwz/image/upload/v1796962329/raptor-background-diagonal.png") center/cover no-repeat;
+    background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url("https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_1600/v1796962329/raptor-background-diagonal.png") center/cover no-repeat;
   }
     .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
   a{color:inherit}
@@ -126,6 +130,8 @@
   .music-btn{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:#fff;background:linear-gradient(120deg,var(--gr-red),var(--gr-mid),var(--gr-deep),var(--gr-red));background-size:300% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.45),0 0 16px rgba(255,51,79,.35)}
   .music-btn.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.45),0 0 26px rgba(255,51,79,.65);animation:musicPulse 1.6s ease-in-out infinite}
   @keyframes musicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .weather-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+  .weather-chip:active{transform:scale(.98)}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
   .btn{
     display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;
@@ -310,7 +316,7 @@
   .qr-card p{margin:0;color:var(--ink-2);font-size:14.5px;max-width:36em}
   .qr-card .qr-url{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink);margin-top:8px}
 
-  footer{margin-top:54px;border-top:1px solid var(--line);padding:24px 0 40px}
+  footer{margin-top:24px;border-top:1px solid var(--line);padding:24px 0 40px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
   footer p{margin:0;font-size:13px;color:var(--ink-3)}
   footer .copy{flex:1 1 100%;text-align:center}
@@ -370,7 +376,7 @@
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   /* content-layer-fix */
   .topstrip,.hero,main,footer{position:relative;z-index:1}
-  @media (max-width:820px){body::before{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url("https://res.cloudinary.com/s2ta3wwz/image/upload/v1796965073/raptor-background-mobile.jpg") center/cover no-repeat}}
+  @media (max-width:820px){body::before{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url("https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_900/v1796965073/raptor-background-mobile.jpg") center/cover no-repeat}}
   /* optimize-clean */
   main section{content-visibility:auto;contain-intrinsic-size:auto 600px}
   img{content-visibility:auto}
@@ -407,7 +413,7 @@
       </div>
       <div class="hero-art">
         <div class="frame">
-          <img class="no-save" fetchpriority="high" decoding="async" draggable="false" oncontextmenu="return false" src="https://res.cloudinary.com/s2ta3wwz/image/upload/v1794914810/hero-portrait.webp" alt="RAPTOR — stylised portrait in a black suit and sunglasses on a red background" width="800" height="800" />
+          <img class="no-save" fetchpriority="high" decoding="async" draggable="false" oncontextmenu="return false" src="https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_800/v1794914810/hero-portrait.webp" alt="RAPTOR — stylised portrait in a black suit and sunglasses on a red background" width="800" height="800" />
         </div>
         <div class="tag">INSTAGRAM · <b>@raptor.cr7</b></div>
       </div>
@@ -649,7 +655,7 @@
 
     
     <div class="goat" aria-labelledby="goat-h">
-      <img class="goat-poster no-save" src="https://res.cloudinary.com/s2ta3wwz/image/upload/v1794915842/cr7-goat.webp" alt="Cristiano Ronaldo — G.O.A.T, with a goat" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false" />
+      <img class="goat-poster no-save" src="https://res.cloudinary.com/s2ta3wwz/image/upload/f_auto,q_auto,w_1000/v1794915842/cr7-goat.webp" alt="Cristiano Ronaldo — G.O.A.T, with a goat" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false" />
       <div class="goat-top">
         <div>
           <h3 id="goat-h">Cristiano Ronaldo</h3>
@@ -688,6 +694,7 @@
         <p class="qr-url">raptor-cr7.github.io</p>
       </div>
     </div>
+    <div style="text-align:center"><button class="weather-chip" id="weatherChip" type="button" title="Tap for exact place weather">Finding place…</button></div>
   </section>
 
 </main>
@@ -977,6 +984,46 @@
   });
   a.addEventListener('error', function(){ setBtn(); });
   setBtn();
+})();
+</script>
+<script>
+(function(){
+  var chip=document.getElementById('weatherChip'); if(!chip) return;
+  var icons={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️',96:'⛈️',99:'⛈️'};
+  function show(lat,lon,place,exact){
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto')
+    .then(function(r){return r.json()}).then(function(w){
+      var c=w.current;
+      chip.textContent=place+' '+(icons[c.weather_code]||'')+' '+Math.round(c.temperature_2m)+'°C'+(exact?'':' · tap for exact');
+      chip.title=place+' — '+Math.round(c.temperature_2m)+'°C, humidity '+c.relative_humidity_2m+'%, wind '+Math.round(c.wind_speed_10m)+' km/h'+(exact?' (exact GPS place)':' (IP place, tap for exact GPS)');
+    }).catch(function(){ chip.textContent=place; });
+  }
+  fetch('https://ipwho.is/').then(function(r){return r.json()}).then(function(loc){
+    if(loc && loc.success) show(loc.latitude,loc.longitude,loc.city,false);
+    else chip.textContent='Tap for weather';
+  }).catch(function(){ chip.textContent='Tap for weather'; });
+  function exact(){
+    chip.textContent='Finding exact place…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude, lon=pos.coords.longitude;
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=en&lat='+lat+'&lon='+lon)
+      .then(function(r){return r.json()}).then(function(g){
+        var a=g.address||{};
+        var area=a.suburb||a.neighbourhood||a.village||a.town||a.city_district||a.city||a.county||'Your place';
+        var district=a.state_district||a.county||'';
+        show(lat,lon,area+(district&&district!==area?', '+district:''),true);
+      })
+      .catch(function(){
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=en')
+        .then(function(r){return r.json()}).then(function(g){ show(lat,lon,g.locality||g.city||'Your place',true); })
+        .catch(function(){ show(lat,lon,'Your place',true); });
+      });
+    },function(){ chip.textContent='Allow location for exact weather'; },{enableHighAccuracy:true,timeout:15000});
+  }
+  chip.addEventListener('click',exact);
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(function(p){ if(p.state==='granted') exact(); }).catch(function(){});
+  }
 })();
 </script>
 </body>
