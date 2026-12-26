@@ -109,45 +109,23 @@
   }
   .chips li.season-chip #seasonEmoji{display:inline-flex;vertical-align:-4px;margin-right:2px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 0 6px var(--s-glow,rgba(232,199,102,.45)))}
   .chips li.season-chip #seasonEmoji svg{width:19px;height:19px;display:block}
-  /* RAPTOR thermal-spiral physics — each icon rides its own updraft:
-     spawn pop → thermal lift → stall → gravity dive → ground bounce.
-     Inner SVG flutters in 3D (rotateY coin-flip) against the path. */
   .chips li.season-chip .leaf{
     position:absolute;width:12px;height:12px;line-height:0;pointer-events:none;opacity:0;will-change:transform,opacity;
-    filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 6px var(--s-glow,rgba(232,199,102,.45)));
-    animation:raptorThermal var(--dur,6.4s) linear infinite;
-    animation-delay:var(--delay,0s);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 5px var(--s-glow,rgba(232,199,102,.4)));
+    animation:leafFall 6s cubic-bezier(.37,0,.63,1) infinite;
   }
-  .chips li.season-chip .leaf::after{ /* comet glow-trail, lags the dive */
-    content:"";position:absolute;left:50%;bottom:62%;width:2px;height:15px;border-radius:2px;
-    transform:translateX(-50%) rotate(var(--trail,14deg));transform-origin:50% 100%;
-    background:linear-gradient(to top,var(--s-glow,rgba(232,199,102,.55)),transparent);
-    opacity:0;animation:raptorTrail var(--dur,6.4s) linear infinite;animation-delay:var(--delay,0s);
-  }
-  .chips li.season-chip .leaf svg{width:100%;height:100%;display:block;transform-style:preserve-3d;animation:raptorFlutter calc(var(--dur,6.4s)*.5) ease-in-out infinite;animation-delay:var(--delay,0s)}
+  .chips li.season-chip .leaf svg{width:100%;height:100%;display:block}
   .chips li.season-chip .leaf.l2,.chips li.season-chip .leaf.l5{width:10px;height:10px}
   .chips li.season-chip .leaf.l3{width:13px;height:13px}
-  .chips li.season-chip .leaf.l1{left:-15px;top:-2px;--dur:6.2s;--delay:0s;--x1:5px;--x2:-4px;--x3:7px;--spin:150deg;--trail:16deg}
-  .chips li.season-chip .leaf.l2{right:-15px;top:0;--dur:7.1s;--delay:1.9s;--x1:-6px;--x2:4px;--x3:-8px;--spin:-190deg;--trail:-18deg}
-  .chips li.season-chip .leaf.l3{left:50%;top:-14px;--dur:5.7s;--delay:3.6s;--x1:8px;--x2:-7px;--x3:5px;--spin:230deg;--trail:22deg}
-  .chips li.season-chip .leaf.l4{left:20%;top:-15px;--dur:6.8s;--delay:.9s;--x1:-5px;--x2:6px;--x3:-4px;--spin:-140deg;--trail:-13deg}
-  .chips li.season-chip .leaf.l5{right:20%;top:-12px;--dur:6s;--delay:2.8s;--x1:6px;--x2:-5px;--x3:9px;--spin:175deg;--trail:19deg}
+  .chips li.season-chip .leaf.l1{left:-14px;top:0;animation-delay:0s}
+  .chips li.season-chip .leaf.l2{right:-14px;top:2px;animation-delay:2s}
+  .chips li.season-chip .leaf.l3{left:50%;top:-12px;animation-delay:4s}
+  .chips li.season-chip .leaf.l4{left:22%;top:-14px;animation-delay:1s}
+  .chips li.season-chip .leaf.l5{right:22%;top:-10px;animation-delay:3s}
   .chips li.season-chip[hidden]{display:none}
   @keyframes seasonTextGlow{0%,100%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 3px var(--s-glow,rgba(232,199,102,.3)))}50%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 10px var(--s-glow,rgba(232,199,102,.55)))}}
-  @keyframes raptorThermal{
-    0%{transform:translate3d(0,2px,0) rotate(0deg) scale(.3);opacity:0;animation-timing-function:cubic-bezier(.2,1.6,.4,1)}
-    9%{transform:translate3d(calc(var(--x1)*.4),-7px,0) rotate(calc(var(--spin)*.12)) scale(1.12);opacity:1;animation-timing-function:cubic-bezier(.3,.7,.4,1)}
-    26%{transform:translate3d(var(--x1),-11px,0) rotate(calc(var(--spin)*.34)) scale(.94);opacity:.95;animation-timing-function:cubic-bezier(.5,0,.6,1)}
-    44%{transform:translate3d(var(--x2),-4px,0) rotate(calc(var(--spin)*.55)) scale(1.05);opacity:.9;animation-timing-function:cubic-bezier(.6,.05,.8,.4)}
-    63%{transform:translate3d(calc(var(--x2)*-.6),6px,0) rotate(calc(var(--spin)*.78)) scale(.97);opacity:.85;animation-timing-function:cubic-bezier(.7,0,.9,.5)}
-    78%{transform:translate3d(var(--x3),16px,0) rotate(calc(var(--spin)*.94)) scale(1);opacity:.75;animation-timing-function:cubic-bezier(.2,1.4,.4,1)}
-    86%{transform:translate3d(calc(var(--x3)*.8),11px,0) rotate(var(--spin)) scale(.9,.78);opacity:.6;animation-timing-function:cubic-bezier(.6,0,.8,.6)}
-    93%{transform:translate3d(var(--x3),15px,0) rotate(calc(var(--spin)*1.04)) scale(.94,.86);opacity:.35}
-    100%{transform:translate3d(calc(var(--x3)*1.15),19px,0) rotate(calc(var(--spin)*1.1)) scale(.8);opacity:0}
-  }
-  @keyframes raptorFlutter{0%{transform:perspective(60px) rotateY(0deg) rotateX(8deg)}28%{transform:perspective(60px) rotateY(128deg) rotateX(-14deg) scale(.92)}52%{transform:perspective(60px) rotateY(196deg) rotateX(10deg)}76%{transform:perspective(60px) rotateY(292deg) rotateX(-8deg) scale(.94)}100%{transform:perspective(60px) rotateY(360deg) rotateX(8deg)}}
-  @keyframes raptorTrail{0%,44%{opacity:0;height:8px}63%{opacity:.55;height:15px}78%{opacity:.9;height:20px}86%,100%{opacity:0;height:10px}}
-  @media (prefers-reduced-motion: reduce){.chips li.season-chip #seasonText,.chips li.season-chip .leaf,.chips li.season-chip .leaf svg,.chips li.season-chip .leaf::after{animation:none}.chips li.season-chip .leaf{display:none}}
+  @keyframes leafFall{0%{transform:translate3d(0,-6px,0) rotate(-18deg) scale(.82);opacity:0}18%{opacity:.95}38%{transform:translate3d(3px,1px,0) rotate(10deg) scale(1)}58%{transform:translate3d(-3px,7px,0) rotate(-8deg) scale(.96);opacity:.8}82%{opacity:.55}100%{transform:translate3d(2px,14px,0) rotate(20deg) scale(.85);opacity:0}}
+  @media (prefers-reduced-motion: reduce){.chips li.season-chip #seasonText,.chips li.season-chip .leaf{animation:none}.chips li.season-chip .leaf{display:none}}
   .chips li.music-item{margin-left:auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;align-items:center;gap:7px}
   .music-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.4px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 9px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .music-label.on{border-color:rgba(250,204,21,.85);color:#FACC15;box-shadow:0 0 12px rgba(250,204,21,.35)}
