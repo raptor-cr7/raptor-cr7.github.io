@@ -112,19 +112,20 @@
   .chips li.season-chip .leaf{
     position:absolute;width:12px;height:12px;line-height:0;pointer-events:none;opacity:0;will-change:transform,opacity;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 5px var(--s-glow,rgba(232,199,102,.4)));
-    animation:leafFall 6s cubic-bezier(.37,0,.63,1) infinite;
+    transform-origin:50% 50%;backface-visibility:hidden;
+    animation:leafFall 7.2s cubic-bezier(.45,.05,.55,.95) infinite;
   }
   .chips li.season-chip .leaf svg{width:100%;height:100%;display:block}
   .chips li.season-chip .leaf.l2,.chips li.season-chip .leaf.l5{width:10px;height:10px}
   .chips li.season-chip .leaf.l3{width:13px;height:13px}
-  .chips li.season-chip .leaf.l1{left:-14px;top:0;animation-delay:0s}
-  .chips li.season-chip .leaf.l2{right:-14px;top:2px;animation-delay:2s}
-  .chips li.season-chip .leaf.l3{left:50%;top:-12px;animation-delay:4s}
-  .chips li.season-chip .leaf.l4{left:22%;top:-14px;animation-delay:1s}
-  .chips li.season-chip .leaf.l5{right:22%;top:-10px;animation-delay:3s}
+  .chips li.season-chip .leaf.l1{left:-14px;top:0;animation-duration:7s;animation-delay:-1.2s}
+  .chips li.season-chip .leaf.l2{right:-14px;top:2px;animation-duration:7.8s;animation-delay:-4.6s}
+  .chips li.season-chip .leaf.l3{left:50%;top:-12px;animation-duration:6.6s;animation-delay:-2.9s}
+  .chips li.season-chip .leaf.l4{left:22%;top:-14px;animation-duration:7.4s;animation-delay:-5.8s}
+  .chips li.season-chip .leaf.l5{right:22%;top:-10px;animation-duration:8.2s;animation-delay:-.6s}
   .chips li.season-chip[hidden]{display:none}
   @keyframes seasonTextGlow{0%,100%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 3px var(--s-glow,rgba(232,199,102,.3)))}50%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 10px var(--s-glow,rgba(232,199,102,.55)))}}
-  @keyframes leafFall{0%{transform:translate3d(0,-6px,0) rotate(-18deg) scale(.82);opacity:0}18%{opacity:.95}38%{transform:translate3d(3px,1px,0) rotate(10deg) scale(1)}58%{transform:translate3d(-3px,7px,0) rotate(-8deg) scale(.96);opacity:.8}82%{opacity:.55}100%{transform:translate3d(2px,14px,0) rotate(20deg) scale(.85);opacity:0}}
+  @keyframes leafFall{0%{transform:translate3d(0,-5px,0) rotate(-14deg) scale(.86);opacity:0}12%{opacity:.9}25%{transform:translate3d(2.5px,-1px,0) rotate(-4deg) scale(.97);opacity:.95}42%{transform:translate3d(-2px,3px,0) rotate(7deg) scale(1);opacity:.95}60%{transform:translate3d(2px,7px,0) rotate(-5deg) scale(.98);opacity:.9}78%{transform:translate3d(-1.5px,11px,0) rotate(6deg) scale(.94);opacity:.62}100%{transform:translate3d(1px,15px,0) rotate(14deg) scale(.88);opacity:0}}
   @media (prefers-reduced-motion: reduce){.chips li.season-chip #seasonText,.chips li.season-chip .leaf{animation:none}.chips li.season-chip .leaf{display:none}}
   .chips li.music-item{margin-left:auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;align-items:center;gap:7px}
   .music-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.4px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 9px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
