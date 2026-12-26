@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You received a Christmas gift</title><meta name="description" content="Merry Christmas — a gift from RAPTOR">
+<meta property="og:title" content="You received a Christmas gift"><meta property="og:description" content="Merry Christmas — from RAPTOR"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#7f1d1d 0%,#062f3a 55%,#041e2e 100%)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:1}
+.scene{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px 70px}
+h1{font-size:clamp(26px,6.5vw,40px);font-weight:800;line-height:1.2;text-shadow:0 4px 24px rgba(0,0,0,.55);transition:opacity .6s,transform .6s;max-width:560px}
+.open h1{opacity:0;transform:translateY(-18px);position:absolute;pointer-events:none}
+.stage{position:relative;width:min(300px,78vw);height:min(300px,78vw);margin:26px auto 6px;display:flex;align-items:flex-end;justify-content:center}
+.ground{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:88%;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.28),transparent 70%)}
+.ring{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:200px;height:52px;border-radius:50%;border:3px solid #ef4444;opacity:.55;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:translateX(-50%) scale(.72);opacity:.7}100%{transform:translateX(-50%) scale(1.25);opacity:0}}
+.open .ring{display:none}
+.gift{position:relative;width:230px;height:230px;border:0;background:none;cursor:pointer;animation:wiggle 1.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes wiggle{0%,100%{transform:rotate(0) translateY(0)}18%{transform:rotate(-3.5deg)}36%{transform:rotate(3.5deg)}54%{transform:rotate(-2deg) translateY(-7px)}72%{transform:rotate(2deg)}}
+.gift svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.gift .lid{transition:transform .85s cubic-bezier(.18,.89,.32,1.28),opacity .85s;transform-origin:50% 88%}
+.open .gift{animation:none;cursor:default}
+.open .gift .lid{transform:translate(-120px,-150px) rotate(-38deg);opacity:0}
+.burst{position:absolute;left:50%;bottom:96px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff,#ef4444 55%,transparent 72%);transform:translate(-50%,50%) scale(0);opacity:0;pointer-events:none}
+.open .burst{animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,50%) scale(0);opacity:1}100%{transform:translate(-50%,50%) scale(46);opacity:0}}
+.icon{position:absolute;left:50%;bottom:104px;width:150px;height:150px;transform:translate(-50%,46px) scale(.2);opacity:0;transition:all .95s cubic-bezier(.18,.89,.32,1.32) .22s;filter:drop-shadow(0 16px 26px rgba(0,0,0,.55));pointer-events:none}
+.icon svg{width:100%;height:100%;display:block}
+.open .icon{transform:translate(-50%,-58px) scale(1);opacity:1;animation:floaty 3s ease-in-out 1.3s infinite}
+@keyframes floaty{0%,100%{margin-bottom:0}50%{margin-bottom:12px}}
+.tap{margin-top:14px;padding:11px 26px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);font-size:14px;font-weight:700;letter-spacing:1.6px;animation:tapPulse 1.6s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.open .tap{display:none}
+.reveal{max-height:0;opacity:0;overflow:hidden;transform:translateY(24px);transition:all .9s ease .55s}
+.open .reveal{max-height:340px;opacity:1;transform:none}
+.greet{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(38px,10vw,58px);font-weight:700;line-height:1.12;background:linear-gradient(180deg,#fff,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 18px rgba(0,0,0,.5))}
+.sub{margin-top:10px;font-size:16px;color:rgba(255,255,255,.92)}
+.from{margin-top:14px;font-size:15px;color:rgba(255,255,255,.85)}
+.btn{display:inline-block;margin-top:20px;padding:13px 32px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:#ef4444;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.btn:active{transform:scale(.95)}
+.brand{position:fixed;left:0;right:0;bottom:22px;z-index:2;text-align:center;font-size:12px;font-weight:800;letter-spacing:6px;color:rgba(255,255,255,.75)}
+#muteBtn{position:fixed;top:16px;right:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(10px)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.note{position:fixed;z-index:3;font-size:24px;color:#ef4444;opacity:0;pointer-events:none}
+.open .note{animation:noteUp 3.4s ease-in infinite}
+@keyframes noteUp{0%{transform:translateY(0) rotate(-8deg);opacity:0}18%{opacity:.95}100%{transform:translateY(-240px) rotate(16deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.moon{position:fixed;top:34px;right:8vw;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbe6,#fde68a 62%,#f59e0b);box-shadow:0 0 54px 16px rgba(253,230,138,.45);z-index:1}
+.sleigh{position:fixed;top:52px;left:-240px;z-index:2;font-size:34px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));animation:fly 16s linear infinite;white-space:nowrap}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-16px)}50%{transform:translate(64vw,4px)}75%{transform:translate(96vw,-14px)}100%{transform:translate(132vw,0)}}
+.lights{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;padding:0 6px;pointer-events:none}
+.lights i{width:11px;height:11px;border-radius:50%;margin-top:14px;animation:tw 1s ease-in-out infinite alternate}
+.lights i:nth-child(4n+1){background:#ef4444;box-shadow:0 0 16px 5px rgba(239,68,68,.75)}
+.lights i:nth-child(4n+2){background:#facc15;box-shadow:0 0 16px 5px rgba(250,204,21,.75);animation-delay:.25s}
+.lights i:nth-child(4n+3){background:#22c55e;box-shadow:0 0 16px 5px rgba(34,197,94,.75);animation-delay:.5s}
+.lights i:nth-child(4n){background:#38bdf8;box-shadow:0 0 16px 5px rgba(56,189,248,.75);animation-delay:.75s}
+@keyframes tw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.18)}}
+.hills{position:fixed;left:-10%;right:-10%;bottom:-70px;height:190px;z-index:1;background:radial-gradient(60% 100% at 22% 0%,#f0f9ff 0 58%,transparent 59%),radial-gradient(65% 100% at 78% 0%,#e0f2fe 0 58%,transparent 59%);opacity:.96}
+.brand{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.from,.sub{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+#muteBtn{top:34px!important}
+</style></head><body>
+<div class="moon"></div><div class="sleigh" aria-hidden="true">🦌🦌🛷🎅</div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hills"></div><canvas id="sky"></canvas><canvas id="confetti"></canvas>
+<button id="muteBtn" aria-label="Mute music" onclick="toggleMusic()">♪</button>
+<main class="scene">
+<h1>You received a Christmas gift ❄</h1>
+<div class="stage"><div class="ground"></div><div class="ring"></div><div class="burst"></div>
+<div class="icon"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><path d="M60 18 L82 52 H68 L90 84 H30 L52 52 H38Z" fill="#15803d"/><path d="M60 18 L74 40 H46Z" fill="#22c55e" opacity=".8"/><rect x="53" y="84" width="14" height="16" rx="2" fill="#92400e"/><path d="M42 48 Q60 60 78 48 M36 70 Q60 84 84 70" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="52" cy="44" r="5" fill="#ef4444"/><circle cx="50.5" cy="42.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="68" cy="50" r="5" fill="#38bdf8"/><circle cx="66.5" cy="48.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="46" cy="66" r="5" fill="#facc15"/><circle cx="44.5" cy="64.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="62" cy="72" r="5" fill="#ec4899"/><circle cx="60.5" cy="70.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="76" cy="68" r="5" fill="#a855f7"/><circle cx="74.5" cy="66.5" r="1.6" fill="#fff" opacity=".9"/><circle cx="56" cy="82" r="5" fill="#fb7185"/><circle cx="54.5" cy="80.5" r="1.6" fill="#fff" opacity=".9"/><polygon points="60.0,2.0 62.6,8.4 69.5,8.9 64.3,13.4 65.9,20.1 60.0,16.5 54.1,20.1 55.7,13.4 50.5,8.9 57.4,8.4" fill="#fde68a"/><ellipse cx="60" cy="106" rx="34" ry="7" fill="#e0f2fe" opacity=".9"/></svg></div>
+<button class="gift" onclick="openGift()" aria-label="Open your Christmas gift"><svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs><g class="lid"><path d="M80 36 C56 6 22 16 30 38 C35 54 62 52 80 41 C98 52 125 54 130 38 C138 16 104 6 80 36Z" fill="url(#gr)"/><rect x="18" y="48" width="124" height="26" rx="9" fill="url(#gb)"/><rect x="71" y="48" width="18" height="26" fill="url(#gr)"/><rect x="18" y="48" width="124" height="8" rx="4" fill="#fff" opacity=".18"/></g><rect x="27" y="74" width="106" height="72" rx="10" fill="url(#gb)"/><rect x="71" y="74" width="18" height="72" fill="url(#gr)"/><rect x="27" y="74" width="106" height="15" fill="#fff" opacity=".15"/><circle cx="48" cy="106" r="4" fill="#fff" opacity=".35"/><circle cx="112" cy="122" r="4" fill="#fff" opacity=".35"/><circle cx="52" cy="130" r="3" fill="#fff" opacity=".3"/></svg></button>
+</div>
+<p class="tap">TAP THE GIFT TO OPEN</p>
+<div class="reveal"><p class="greet">Merry Christmas</p><p class="sub">Wishing you joy and warmth</p><p class="from">from RAPTOR</p>
+<button class="btn" id="shareBtn" onclick="shareGift()">Share this gift</button></div>
+</main><p class="brand">RAPTOR</p>
+<script>
+var opened=false,PARTICLE='❄',PCOL='#ffffff';
+(function(){var c=document.getElementById('sky'),x=c.getContext('2d'),ps=[];
+function size(){c.width=innerWidth;c.height=innerHeight;}size();addEventListener('resize',size);
+for(var i=0;i<90;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*17+9,v:Math.random()*1.1+.45,ph:Math.random()*6.28,sw:Math.random()*1.4+.4,o:Math.random()*.75+.25});
+(function fr(t){x.clearRect(0,0,c.width,c.height);x.fillStyle=PCOL;x.textAlign='center';
+ps.forEach(function(p){p.y+=p.v;p.x+=Math.sin(t/900+p.ph)*p.sw*.45;if(p.y>c.height+24){p.y=-24;p.x=Math.random()*c.width;}
+x.globalAlpha=p.o;x.font=p.s+'px serif';x.fillText(PARTICLE,p.x,p.y);});
+x.globalAlpha=1;requestAnimationFrame(fr);})(0);})();
+function openGift(){if(opened)return;opened=true;document.body.classList.add('open');
+if(navigator.vibrate)navigator.vibrate([50,40,90]);confetti();music.play();spawnNotes();}
+function spawnNotes(){for(var i=0;i<7;i++){var n=document.createElement('div');n.className='note';n.textContent=i%2?'♫':'♪';
+n.style.left=(12+Math.random()*76)+'vw';n.style.bottom='18vh';n.style.animationDelay=(i*.45)+'s';document.body.appendChild(n);}}
+function confetti(){var c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+var cols=['#ef4444','#fbbf24','#ffffff','#ffffff','#38bdf8','#f472b6'],ps=[];
+for(var i=0;i<220;i++)ps.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*14-5,s:Math.random()*8+4,r:Math.random()*3.14,vr:(Math.random()-.5)*.32,col:cols[i%cols.length],round:i%3===0});
+var t=0;(function fr(){x.clearRect(0,0,c.width,c.height);
+ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.34;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;
+if(p.round){x.beginPath();x.arc(0,0,p.s/2,0,6.29);x.fill();}else x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);x.restore();});
+if(++t<200)requestAnimationFrame(fr);else x.clearRect(0,0,c.width,c.height);})();}
+function shareGift(){var d={title:document.title,text:document.title,url:location.href};
+if(navigator.share)navigator.share(d).catch(function(){});
+else if(navigator.clipboard){navigator.clipboard.writeText(location.href);var b=document.getElementById('shareBtn');b.textContent='Link copied';setTimeout(function(){b.textContent='Share this gift';},1800);}}
+var music={ctx:null,muted:false,timer:null,notes:[659, 659, 659, 659, 659, 659, 659, 784, 523, 587, 659, 698, 698, 698, 698, 659, 659, 659, 659, 587, 587, 659, 587, 784],tempo:.23,
+play:function(){if(this.muted)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();
+var c=this.ctx,i=0,self=this;
+function note(){if(self.muted)return;var f=self.notes[i%self.notes.length];
+[[f,'triangle',.17],[f*2,'sine',.045],[f/2,'sine',.06]].forEach(function(v){var o=c.createOscillator(),g=c.createGain();o.type=v[1];o.frequency.value=v[0];
+g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(v[2],c.currentTime+.03);
+g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+self.tempo*.95);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+self.tempo);});
+if(i%2===0){try{var len=c.sampleRate*.09,buf=c.createBuffer(1,len,c.sampleRate),dd=buf.getChannelData(0);for(var j=0;j<len;j++)dd[j]=(Math.random()*2-1)*Math.pow(1-j/len,2);var src=c.createBufferSource();src.buffer=buf;var bf=c.createBiquadFilter();bf.type='highpass';bf.frequency.value=6500;var bg=c.createGain();bg.gain.value=.05;src.connect(bf);bf.connect(bg);bg.connect(c.destination);src.start();}catch(e){}}
+i++;self.timer=setTimeout(note,self.tempo*1000);}note();}catch(e){}}};
+function toggleMusic(){music.muted=!music.muted;document.getElementById('muteBtn').textContent=music.muted?'×':'♪';
+if(music.muted)clearTimeout(music.timer);else if(opened)music.play();}
+</script></body></html>
