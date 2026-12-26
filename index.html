@@ -103,14 +103,15 @@
     letter-spacing:.8px;font-weight:700;font-size:14px;
   }
   .chips li.season-chip #seasonText{
+    position:relative;z-index:1;
     color:#fff;
     filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 3px var(--s-glow,rgba(232,199,102,.3)));
     animation:seasonTextGlow 3.6s ease-in-out infinite;
   }
-  .chips li.season-chip #seasonEmoji{display:inline-flex;vertical-align:-4px;margin-right:2px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 0 6px var(--s-glow,rgba(232,199,102,.45)))}
+  .chips li.season-chip #seasonEmoji{position:relative;z-index:1;display:inline-flex;vertical-align:-4px;margin-right:2px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 0 6px var(--s-glow,rgba(232,199,102,.45)))}
   .chips li.season-chip #seasonEmoji svg{width:19px;height:19px;display:block}
   .chips li.season-chip .leaf{
-    position:absolute;width:12px;height:12px;line-height:0;pointer-events:none;opacity:0;will-change:transform,opacity;
+    position:absolute;z-index:0;width:12px;height:12px;line-height:0;pointer-events:none;opacity:0;will-change:transform,opacity;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)) drop-shadow(0 0 5px var(--s-glow,rgba(232,199,102,.4)));
     animation:leafFall 6s cubic-bezier(.37,0,.63,1) infinite;
   }
